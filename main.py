@@ -43,7 +43,7 @@ async def download_audio(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             filename = ydl.prepare_filename(info).replace(".webm", ".mp3").replace(".m4a", ".mp3")
 
         await update.message.reply_audio(audio=open(filename, "rb"))
-        os.remove(filename) 
+        os.remove(filename)
 
         os.remove(filename)
         logging.info(f"Deleted {filename} after sending.")
